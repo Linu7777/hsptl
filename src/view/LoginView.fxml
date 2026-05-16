@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.effect.*?>
+
+<HBox xmlns:fx="http://javafx.com/fxml" fx:controller="controller.LoginController" 
+      stylesheets="@styles.css" prefWidth="1000" prefHeight="650">
+    
+    <!-- Left Panel - Branding -->
+    <VBox alignment="CENTER" spacing="24" prefWidth="480" 
+          style="-fx-background-color: linear-gradient(to bottom right, #1e3a8a, #3b82f6, #6366f1);">
+        <padding>
+            <Insets top="60" right="60" bottom="60" left="60"/>
+        </padding>
+        
+        <!-- Logo -->
+        <StackPane>
+            <Circle radius="50" style="-fx-fill: rgba(255,255,255,0.15);"/>
+            <Label text="🏥" style="-fx-font-size: 48px;"/>
+        </StackPane>
+        
+        <VBox spacing="8" alignment="CENTER">
+            <Label text="Hospital Management" style="-fx-font-size: 32px; -fx-font-weight: 700; -fx-text-fill: white;"/>
+            <Label text="System" style="-fx-font-size: 32px; -fx-font-weight: 700; -fx-text-fill: white;"/>
+        </VBox>
+        
+        <Label text="Streamline your healthcare operations with our comprehensive and modern management solution." 
+               wrapText="true" textAlignment="CENTER" maxWidth="340"
+               style="-fx-font-size: 15px; -fx-text-fill: rgba(255,255,255,0.8); -fx-line-spacing: 4;"/>
+        
+        <Region prefHeight="20"/>
+        
+        <!-- Features -->
+        <VBox spacing="16" alignment="CENTER_LEFT" maxWidth="280">
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="✓" style="-fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 20; -fx-padding: 6 10; -fx-text-fill: white;"/>
+                <Label text="Patient Management" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+            </HBox>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="✓" style="-fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 20; -fx-padding: 6 10; -fx-text-fill: white;"/>
+                <Label text="Appointment Scheduling" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+            </HBox>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="✓" style="-fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 20; -fx-padding: 6 10; -fx-text-fill: white;"/>
+                <Label text="Doctor Portal" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+            </HBox>
+        </VBox>
+    </VBox>
+    
+    <!-- Right Panel - Login Form -->
+    <VBox alignment="CENTER" spacing="32" HBox.hgrow="ALWAYS" style="-fx-background-color: #f8fafc;">
+        <padding>
+            <Insets top="60" right="80" bottom="60" left="80"/>
+        </padding>
+        
+        <VBox spacing="8" alignment="CENTER">
+            <Label text="Welcome Back" styleClass="label-title"/>
+            <Label text="Please enter your credentials to continue" styleClass="label-subtitle"/>
+        </VBox>
+        
+        <VBox spacing="24" maxWidth="360" alignment="CENTER">
+            <!-- Username -->
+            <VBox spacing="8">
+                <Label text="Username" styleClass="label-field"/>
+                <TextField fx:id="usernameField" promptText="Enter your username" prefHeight="50"
+                           style="-fx-font-size: 15px;"/>
+            </VBox>
+            
+            <!-- Password -->
+            <VBox spacing="8">
+                <Label text="Password" styleClass="label-field"/>
+                <PasswordField fx:id="passwordField" promptText="Enter your password" prefHeight="50"
+                               style="-fx-font-size: 15px;"/>
+            </VBox>
+            
+            <!-- Error Message -->
+            <HBox fx:id="errorBox" spacing="8" alignment="CENTER_LEFT" visible="false" managed="false"
+                  styleClass="alert-box, alert-error">
+                <Label text="⚠" style="-fx-text-fill: #dc2626;"/>
+                <Label fx:id="errorLabel" styleClass="error-label"/>
+            </HBox>
+            
+            <!-- Login Button -->
+            <Button fx:id="loginButton" text="Sign In" onAction="#handleLogin" prefWidth="360" prefHeight="50" 
+                    style="-fx-font-size: 16px;"/>
+            
+            <!-- Demo Credentials -->
+            <VBox spacing="8" alignment="CENTER" style="-fx-padding: 16 0 0 0;">
+                <Label text="Demo Credentials" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px; -fx-font-weight: 600;"/>
+                <HBox spacing="10" alignment="CENTER">
+                    <Label text="admin" style="-fx-background-color: #f1f5f9; -fx-padding: 6 10; -fx-background-radius: 6; -fx-font-size: 12px;"/>
+                    <Label text="reception" style="-fx-background-color: #f1f5f9; -fx-padding: 6 10; -fx-background-radius: 6; -fx-font-size: 12px;"/>
+                    <Label text="doctor1" style="-fx-background-color: #f1f5f9; -fx-padding: 6 10; -fx-background-radius: 6; -fx-font-size: 12px;"/>
+                    <Label text="nurse1" style="-fx-background-color: #f1f5f9; -fx-padding: 6 10; -fx-background-radius: 6; -fx-font-size: 12px;"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER">
+                    <Label text="labtech1" style="-fx-background-color: #f1f5f9; -fx-padding: 6 10; -fx-background-radius: 6; -fx-font-size: 12px;"/>
+                    <Label text="pharma1" style="-fx-background-color: #f1f5f9; -fx-padding: 6 10; -fx-background-radius: 6; -fx-font-size: 12px;"/>
+                    <Label text="billing1" style="-fx-background-color: #f1f5f9; -fx-padding: 6 10; -fx-background-radius: 6; -fx-font-size: 12px;"/>
+                </HBox>
+                <Label text="Password: admin123" style="-fx-text-fill: #94a3b8; -fx-font-size: 11px;"/>
+            </VBox>
+        </VBox>
+        
+        <Region VBox.vgrow="ALWAYS"/>
+        
+        <Label text="© 2024 Hospital Management System" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;"/>
+    </VBox>
+</HBox>

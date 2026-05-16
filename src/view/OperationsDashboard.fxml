@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns:fx="http://javafx.com/fxml" fx:controller="controller.OperationsDashboardController"
+      stylesheets="@styles.css" prefWidth="1280" prefHeight="780">
+
+    <VBox prefWidth="260" styleClass="sidebar" spacing="10">
+        <padding>
+            <Insets top="24" right="16" bottom="24" left="16"/>
+        </padding>
+
+        <Label text="HMS Operations" style="-fx-font-size: 22px; -fx-font-weight: 700; -fx-text-fill: white;"/>
+        <Label text="Synchronized care workflow" style="-fx-font-size: 12px; -fx-text-fill: #94a3b8;"/>
+
+        <Region prefHeight="18"/>
+
+        <VBox spacing="8" style="-fx-background-color: rgba(255,255,255,0.07); -fx-padding: 12; -fx-background-radius: 10;">
+            <Label text="Current User" style="-fx-text-fill: #94a3b8; -fx-font-size: 11px;"/>
+            <Label fx:id="userNameLabel" text="user" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: 700;"/>
+            <Label fx:id="roleLabel" text="role" style="-fx-text-fill: #60a5fa; -fx-font-size: 13px; -fx-font-weight: 600;"/>
+        </VBox>
+
+        <Region prefHeight="16"/>
+
+        <Button fx:id="refreshButton" text="Refresh Queue" onAction="#handleRefresh" styleClass="sidebar-button"/>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <Button fx:id="logoutBtn" text="Sign Out" onAction="#handleLogout" styleClass="sidebar-button"
+                style="-fx-text-fill: #f87171;"/>
+    </VBox>
+
+    <VBox HBox.hgrow="ALWAYS" style="-fx-background-color: #f1f5f9;" spacing="18">
+        <padding>
+            <Insets top="24" right="28" bottom="24" left="28"/>
+        </padding>
+
+        <VBox spacing="4">
+            <Label text="Hospital Workflow Center" styleClass="label-title"/>
+            <Label text="End-to-end role handoff across triage, consultation, lab, pharmacy, billing, and discharge"
+                   styleClass="label-subtitle"/>
+        </VBox>
+
+        <HBox spacing="16">
+            <VBox styleClass="stats-card, stats-card-blue" HBox.hgrow="ALWAYS" spacing="6">
+                <Label text="Pending" styleClass="stats-label, stats-label-light"/>
+                <Label fx:id="pendingCountLabel" text="0" styleClass="stats-value, stats-value-light"/>
+            </VBox>
+            <VBox styleClass="stats-card, stats-card-purple" HBox.hgrow="ALWAYS" spacing="6">
+                <Label text="In Progress" styleClass="stats-label, stats-label-light"/>
+                <Label fx:id="inProgressCountLabel" text="0" styleClass="stats-value, stats-value-light"/>
+            </VBox>
+            <VBox styleClass="stats-card, stats-card-green" HBox.hgrow="ALWAYS" spacing="6">
+                <Label text="Completed Today" styleClass="stats-label, stats-label-light"/>
+                <Label fx:id="completedTodayCountLabel" text="0" styleClass="stats-value, stats-value-light"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="18" VBox.vgrow="ALWAYS">
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="12">
+                <padding>
+                    <Insets top="18" right="18" bottom="18" left="18"/>
+                </padding>
+
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Role Queue" styleClass="label-section"/>
+                    <Label fx:id="taskCountLabel" text="(0)" styleClass="label-caption"/>
+                </HBox>
+
+                <TableView fx:id="taskTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn text="Task" fx:id="taskIdColumn" prefWidth="60"/>
+                        <TableColumn text="Patient" fx:id="taskPatientColumn" prefWidth="170"/>
+                        <TableColumn text="Stage" fx:id="taskTypeColumn" prefWidth="140"/>
+                        <TableColumn text="Priority" fx:id="taskPriorityColumn" prefWidth="90"/>
+                        <TableColumn text="Status" fx:id="taskStatusColumn" prefWidth="110"/>
+                        <TableColumn text="Assigned" fx:id="taskAssignedColumn" prefWidth="110"/>
+                        <TableColumn text="Created" fx:id="taskCreatedColumn" prefWidth="130"/>
+                    </columns>
+                </TableView>
+
+                <VBox spacing="10">
+                    <Label text="Completion Notes" styleClass="label-field"/>
+                    <TextArea fx:id="completionNotesArea" promptText="Add notes before completing the selected task..."
+                              prefRowCount="3" wrapText="true"/>
+                    <HBox spacing="10">
+                        <Button fx:id="claimTaskButton" text="Claim" onAction="#handleClaimTask" styleClass="button-secondary"/>
+                        <Button fx:id="startTaskButton" text="Start" onAction="#handleStartTask" styleClass="button-warning"/>
+                        <Button fx:id="completeTaskButton" text="Complete" onAction="#handleCompleteTask" styleClass="button-success"/>
+                    </HBox>
+                    <Label fx:id="messageLabel" text="" styleClass="label-caption"/>
+                </VBox>
+            </VBox>
+
+            <VBox styleClass="card" prefWidth="420" spacing="12">
+                <padding>
+                    <Insets top="18" right="18" bottom="18" left="18"/>
+                </padding>
+
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Visit Monitor" styleClass="label-section"/>
+                    <Label fx:id="visitCountLabel" text="(0)" styleClass="label-caption"/>
+                </HBox>
+
+                <TableView fx:id="visitTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn text="Visit" fx:id="visitIdColumn" prefWidth="54"/>
+                        <TableColumn text="Patient" fx:id="visitPatientColumn" prefWidth="120"/>
+                        <TableColumn text="Stage" fx:id="visitStageColumn" prefWidth="100"/>
+                        <TableColumn text="Visit Status" fx:id="visitStatusColumn" prefWidth="95"/>
+                        <TableColumn text="Appt" fx:id="visitAppointmentStatusColumn" prefWidth="105"/>
+                        <TableColumn text="Updated" fx:id="visitUpdatedColumn" prefWidth="95"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+    </VBox>
+</HBox>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml" fx:controller="controller.PatientController" 
+           stylesheets="@styles.css">
+    
+    <VBox spacing="24" style="-fx-background-color: transparent;">
+        <padding>
+            <Insets top="24" right="24" bottom="24" left="24"/>
+        </padding>
+        
+        <!-- Header -->
+        <HBox alignment="CENTER_LEFT" spacing="16">
+            <VBox HBox.hgrow="ALWAYS" spacing="4">
+                <Label text="Patient Management" styleClass="label-header"/>
+                <Label text="Register and manage patient records" styleClass="label-subtitle"/>
+            </VBox>
+            <Button text="+ New Patient" onAction="#handleShowForm" styleClass="button-success"/>
+        </HBox>
+        
+        <!-- New Patient Form -->
+        <VBox fx:id="formContainer" styleClass="card" spacing="20" managed="false" visible="false">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+            
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Register New Patient" styleClass="label-section"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="✕" onAction="#handleHideForm" styleClass="button-icon"/>
+            </HBox>
+            
+            <HBox spacing="16">
+                <VBox spacing="8" HBox.hgrow="ALWAYS">
+                    <Label text="Full Name *" styleClass="label-field"/>
+                    <TextField fx:id="nameField" promptText="Patient's full name"/>
+                </VBox>
+                <VBox spacing="8" prefWidth="100">
+                    <Label text="Age" styleClass="label-field"/>
+                    <TextField fx:id="ageField" promptText="Age"/>
+                </VBox>
+                <VBox spacing="8" prefWidth="120">
+                    <Label text="Gender" styleClass="label-field"/>
+                    <ComboBox fx:id="genderComboBox" promptText="Select" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="8" prefWidth="150">
+                    <Label text="Phone" styleClass="label-field"/>
+                    <TextField fx:id="phoneField" promptText="Phone number"/>
+                </VBox>
+                <VBox spacing="8" prefWidth="100">
+                    <Label text="Blood Group" styleClass="label-field"/>
+                    <ComboBox fx:id="bloodGroupComboBox" promptText="Select" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+            
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <Button text="Register Patient" onAction="#handleAddPatient" styleClass="button-success"/>
+                <Label fx:id="formMessageLabel" styleClass="success-label"/>
+            </HBox>
+        </VBox>
+        
+        <!-- Search -->
+        <HBox spacing="16" alignment="CENTER_LEFT">
+            <HBox styleClass="card" alignment="CENTER_LEFT" spacing="8" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets top="4" right="16" bottom="4" left="16"/>
+                </padding>
+                <Label text="🔍" style="-fx-text-fill: #94a3b8;"/>
+                <TextField fx:id="searchField" promptText="Search patients by name or phone..." 
+                           style="-fx-background-color: transparent; -fx-border-color: transparent;"
+                           HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <Button text="🔄" onAction="#handleRefresh" styleClass="button-secondary" 
+                    style="-fx-padding: 12 16;"/>
+        </HBox>
+        
+        <!-- Patients Table -->
+        <VBox VBox.vgrow="ALWAYS" styleClass="card">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="All Patients" styleClass="label-section"/>
+                <Label fx:id="countLabel" text="(0)" styleClass="label-caption"/>
+            </HBox>
+            
+            <Region prefHeight="16"/>
+            
+            <TableView fx:id="patientTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn text="ID" fx:id="idColumn" prefWidth="60"/>
+                    <TableColumn text="Name" fx:id="nameColumn" prefWidth="200"/>
+                    <TableColumn text="Age" fx:id="ageColumn" prefWidth="60"/>
+                    <TableColumn text="Gender" fx:id="genderColumn" prefWidth="80"/>
+                    <TableColumn text="Phone" fx:id="phoneColumn" prefWidth="130"/>
+                    <TableColumn text="Blood" fx:id="bloodColumn" prefWidth="70"/>
+                    <TableColumn text="Actions" fx:id="actionsColumn" prefWidth="100"/>
+                </columns>
+                <placeholder>
+                    <VBox alignment="CENTER" spacing="12">
+                        <Label text="👥" style="-fx-font-size: 48px; -fx-text-fill: #cbd5e1;"/>
+                        <Label text="No patients found" style="-fx-text-fill: #94a3b8; -fx-font-size: 16px;"/>
+                    </VBox>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </VBox>
+    
+    <!-- Loading Overlay -->
+    <VBox fx:id="loadingOverlay" alignment="CENTER" spacing="16" visible="false"
+          style="-fx-background-color: rgba(255,255,255,0.95);">
+        <ProgressIndicator prefWidth="50" prefHeight="50"/>
+        <Label fx:id="loadingLabel" text="Loading..." style="-fx-text-fill: #64748b;"/>
+    </VBox>
+</StackPane>

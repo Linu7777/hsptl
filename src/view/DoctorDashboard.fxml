@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns:fx="http://javafx.com/fxml" fx:controller="controller.DoctorDashboardController" 
+      stylesheets="@styles.css" prefWidth="1200" prefHeight="750">
+    
+    <!-- Sidebar -->
+    <VBox prefWidth="260" styleClass="sidebar" spacing="8">
+        <padding>
+            <Insets top="24" right="16" bottom="24" left="16"/>
+        </padding>
+        
+        <!-- Logo -->
+        <HBox spacing="14" alignment="CENTER_LEFT">
+            <StackPane>
+                <Circle radius="22" style="-fx-fill: linear-gradient(to bottom right, #8b5cf6, #7c3aed);"/>
+                <Label text="🏥" style="-fx-font-size: 20px;"/>
+            </StackPane>
+            <VBox spacing="2">
+                <Label text="HMS" style="-fx-font-size: 20px; -fx-font-weight: 700; -fx-text-fill: white;"/>
+                <Label text="Doctor Portal" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+            </VBox>
+        </HBox>
+        
+        <Region prefHeight="32"/>
+        
+        <Label text="MAIN MENU" style="-fx-font-size: 11px; -fx-text-fill: #475569; -fx-padding: 0 0 8 12; -fx-font-weight: 600;"/>
+        
+        <Button fx:id="dashboardBtn" text="📊  Dashboard" prefWidth="228" onAction="#handleDashboard"
+                styleClass="sidebar-button, sidebar-button-active"/>
+        <Button fx:id="appointmentsBtn" text="📅  My Appointments" prefWidth="228" onAction="#handleAppointments"
+                styleClass="sidebar-button"/>
+        <Button fx:id="patientsBtn" text="👥  My Patients" prefWidth="228" onAction="#handlePatients"
+                styleClass="sidebar-button"/>
+        
+        <Region VBox.vgrow="ALWAYS"/>
+        
+        <!-- User Info -->
+        <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 12; -fx-padding: 12;">
+            <StackPane>
+                <Circle radius="18" style="-fx-fill: linear-gradient(to bottom right, #8b5cf6, #7c3aed);"/>
+                <Label text="D" style="-fx-text-fill: white; -fx-font-weight: 700;"/>
+            </StackPane>
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <Label fx:id="userNameLabel" text="Doctor" style="-fx-text-fill: white; -fx-font-weight: 600; -fx-font-size: 13px;"/>
+                <Label fx:id="specializationLabel" text="Specialist" style="-fx-text-fill: #64748b; -fx-font-size: 11px;"/>
+            </VBox>
+        </HBox>
+        
+        <Region prefHeight="8"/>
+        
+        <Button fx:id="logoutBtn" text="🚪  Sign Out" prefWidth="228" onAction="#handleLogout"
+                styleClass="sidebar-button" style="-fx-text-fill: #f87171;"/>
+    </VBox>
+    
+    <!-- Main Content -->
+    <VBox HBox.hgrow="ALWAYS" style="-fx-background-color: #f1f5f9;">
+        <padding>
+            <Insets top="28" right="32" bottom="28" left="32"/>
+        </padding>
+        
+        <!-- Header -->
+        <HBox alignment="CENTER_LEFT" spacing="20">
+            <VBox HBox.hgrow="ALWAYS" spacing="4">
+                <Label text="Doctor Dashboard" styleClass="label-title"/>
+                <Label text="View your appointments and patient information" styleClass="label-subtitle"/>
+            </VBox>
+            <Button text="🔄 Refresh" onAction="#handleRefresh" styleClass="button-secondary"/>
+        </HBox>
+        
+        <Region prefHeight="28"/>
+        
+        <!-- Stats -->
+        <HBox spacing="20">
+            <VBox styleClass="stats-card, stats-card-purple" HBox.hgrow="ALWAYS" spacing="12">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label text="📅" style="-fx-font-size: 28px; -fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 10; -fx-padding: 8;"/>
+                    <VBox>
+                        <Label fx:id="todayAppointmentLabel" text="0" styleClass="stats-value, stats-value-light"/>
+                        <Label text="Today's Appointments" styleClass="stats-label, stats-label-light"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+            <VBox styleClass="stats-card, stats-card-blue" HBox.hgrow="ALWAYS" spacing="12">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label text="👥" style="-fx-font-size: 28px; -fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 10; -fx-padding: 8;"/>
+                    <VBox>
+                        <Label fx:id="totalPatientsLabel" text="0" styleClass="stats-value, stats-value-light"/>
+                        <Label text="My Patients" styleClass="stats-label, stats-label-light"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+            <VBox styleClass="stats-card, stats-card-green" HBox.hgrow="ALWAYS" spacing="12">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label text="✅" style="-fx-font-size: 28px; -fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 10; -fx-padding: 8;"/>
+                    <VBox>
+                        <Label fx:id="totalAppointmentsLabel" text="0" styleClass="stats-value, stats-value-light"/>
+                        <Label text="Total Appointments" styleClass="stats-label, stats-label-light"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </HBox>
+        
+        <Region prefHeight="28"/>
+        
+        <!-- Appointments Table -->
+        <VBox VBox.vgrow="ALWAYS" styleClass="card">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+            
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="My Appointments" styleClass="label-section"/>
+                <Label fx:id="countLabel" text="(0)" styleClass="label-caption"/>
+            </HBox>
+            
+            <Region prefHeight="16"/>
+            
+            <TableView fx:id="appointmentTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn text="ID" fx:id="idColumn" prefWidth="60"/>
+                    <TableColumn text="Patient" fx:id="patientColumn" prefWidth="200"/>
+                    <TableColumn text="Date" fx:id="dateColumn" prefWidth="120"/>
+                    <TableColumn text="Status" fx:id="statusColumn" prefWidth="130"/>
+                    <TableColumn text="Actions" fx:id="actionsColumn" prefWidth="150"/>
+                </columns>
+                <placeholder>
+                    <VBox alignment="CENTER" spacing="12">
+                        <Label text="📅" style="-fx-font-size: 48px; -fx-text-fill: #cbd5e1;"/>
+                        <Label text="No appointments scheduled" style="-fx-text-fill: #94a3b8; -fx-font-size: 16px;"/>
+                    </VBox>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </VBox>
+</HBox>
